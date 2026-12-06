@@ -733,9 +733,11 @@ export default function App() {
         } else {
           storyUIRef.current.style.visibility = 'visible';
           applyReveal(storyTitleRef.current, seg(T, 8.55, 8.8), 0, 10, maxU, false);
-          for (let i = 0; i < 7; i++) {
+          for (let i = 0; i < 8; i++) {
             const el = storyStepRefs.current[i];
-            const p = seg(T, 8.6 + 0.035 * i, 8.8 + 0.03 * i);
+            const startT = Math.min(8.6 + 0.035 * i, 8.82);
+            const endT = Math.min(8.8 + 0.03 * i, 9.0);
+            const p = seg(T, startT, endT);
             applyReveal(el, p, 16, 0, maxU, false);
           }
         }
@@ -1240,6 +1242,33 @@ export default function App() {
           >
             {lang === 'EN' ? 'Shop now' : 'Belanja sekarang'}
           </button>
+
+          <div
+            ref={(el) => {
+              storyStepRefs.current[7] = el;
+            }}
+            className="pointer-events-auto font-sans-kalapa flex flex-wrap items-center gap-x-2 gap-y-1"
+            style={{
+              fontSize: 'max(11px, calc(13 * var(--u)))',
+              color: COLORS.bodyBrown,
+              marginTop: 'calc(20 * var(--u))',
+              opacity: 0,
+            }}
+          >
+            <span>
+              {lang === 'EN' ? 'This site was made by Ahanaf Ahamad' : 'Situs ini dibuat oleh Ahanaf Ahamad'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/ahanaf-ahamad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#51372B]"
+              style={{ color: COLORS.ink }}
+            >
+              github.com/ahanaf-ahamad
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1414,8 +1443,26 @@ export default function App() {
             ))}
           </div>
 
-          <div className="font-sans-kalapa text-xs tracking-[0.12em] uppercase" style={{ color: COLORS.bodyBrown }}>
-            {lang === 'EN' ? 'Small-batch artisanal coconut kaya · 250g glass jars' : 'Serikaya kelapa rumahan · Toples kaca 250g'}
+          <div
+            className="font-sans-kalapa text-xs tracking-[0.12em] uppercase flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+            style={{ color: COLORS.bodyBrown }}
+          >
+            <span>
+              {lang === 'EN' ? 'Small-batch artisanal coconut kaya · 250g glass jars' : 'Serikaya kelapa rumahan · Toples kaca 250g'}
+            </span>
+            <span className="normal-case tracking-normal flex items-center gap-2">
+              <span>{lang === 'EN' ? 'Made by Ahanaf Ahamad' : 'Dibuat oleh Ahanaf Ahamad'}</span>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://github.com/ahanaf-ahamad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 transition-opacity hover:opacity-75"
+                style={{ color: COLORS.ink }}
+              >
+                github.com/ahanaf-ahamad
+              </a>
+            </span>
           </div>
         </div>
       )}
