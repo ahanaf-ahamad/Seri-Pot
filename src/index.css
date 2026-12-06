@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --um: min(calc(100vw / 390), calc(100vh / 844));
+  --ink: #51372B;
+  --hero: #DED5C4;
+  --white: #F6F3EE;
+  --orbit: #EEE8DC;
+  --dark: #17130A;
+  --story: #E7DFD2;
+  --cream: #F3EEE6;
+  --body-brown: #6a4f42;
+  --pill-text: #1d150c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #DED5C4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-serif-kalapa {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+}
+
+.font-script-kalapa {
+  font-family: "Parisienne", cursive;
+  font-weight: 400;
+}
+
+.font-sans-kalapa {
+  font-family: "Figtree", system-ui, -apple-system, sans-serif;
+}
+
+.callout-dot {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: #51372B;
+  opacity: 0.8;
+  margin: 0 0.35em;
+  vertical-align: middle;
+}
+
+.story-vid-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+.story-text-col {
+  left: 55.5%;
+  top: 24%;
+  width: min(40vw, calc(520 * var(--u)));
+}
+
+.story-para {
+  max-width: calc(440 * var(--u));
+}
+
+.car-desc-el {
+  white-space: nowrap;
+}
+
+@media (max-width: 819px) and (orientation: portrait) {
+  .story-vid-el {
+    height: 54%;
+  }
+
+  .story-text-col {
+    left: 7vw;
+    right: 7vw;
+    top: 56%;
+    width: auto;
+  }
+
+  .story-para {
+    max-width: none;
+  }
+
+  .car-desc-el {
+    white-space: normal;
+    width: 84vw;
+  }
+}

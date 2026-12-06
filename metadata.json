@@ -1,0 +1,6 @@
+{
+  "name": "KALAPA Coconut Kaya",
+  "description": "Artisanal coconut kaya slow-stirred in clay pots. Scroll-driven 3D showcase of KALAPA's six signature flavours and hawker heritage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
